@@ -284,96 +284,168 @@ sizeChapters();
 function initFleetCatalogue() {
   const catalogue = one('.fleet-layout');
   const cards = Array.from(catalogue.querySelectorAll('.fleet-card'));
-  const playback = catalogue.querySelector('.fleet-playback');
-  if (!('IntersectionObserver' in window) || cards.length < 2) return;
+  if (!window.PointerEvent || cards.length < 2) return;
 
+  const control = catalogue.querySelector('.fleet-gesture');
+  const status = catalogue.querySelector('.fleet-announcement');
+  const hint = one('.fleet-hint');
   let current = 0;
+  let gesture = null;
+  let ignoreClick = false;
+  let manual = false;
   let visible = false;
-  let paused = false;
-  let frozen = false;
-  let readingWithPointer = false;
-  let readingWithKeyboard = false;
+  let hovered = false;
   let timer;
-  const dwell = 6000;
+
+  const adjacent = direction => (current + direction + cards.length) % cards.length;
+  const position = fraction => `translateX(${fraction * 100}%)`;
+
+  function clearMotion() {
+    for (const card of cards) {
+      card.getAnimations().forEach(animation => animation.cancel());
+      card.style.removeProperty('transform');
+      card.classList.remove('is-neighbour');
+    }
+  }
 
   function displayCard() {
-    const staticMode = reducedMotion.matches;
-    const focusCard = staticMode && document.activeElement === playback;
-    catalogue.classList.toggle('is-cycling', !staticMode);
-    playback.hidden = staticMode;
-    playback.toggleAttribute('data-paused', paused);
-    playback.textContent = paused ? 'Obnovit střídání' : 'Pozastavit střídání';
-    cards.forEach((card, index) => card.classList.toggle('is-current', index === current));
-    if (focusCard) {
-      const heading = cards[current].querySelector('h4');
-      heading.tabIndex = -1;
-      heading.focus({preventScroll:true});
+    cards.forEach((card, index) => {
+      card.classList.toggle('is-current', index === current);
+      card.inert = index !== current;
+    });
+    const name = cards[current].querySelector('h4').textContent;
+    control.setAttribute('aria-label', name + '. Zobrazit další vůz');
+  }
+
+  function settle(direction, offset = 0, advance = true) {
+    const from = cards[current];
+    const next = adjacent(direction);
+    const to = cards[next];
+    clearMotion();
+    if (advance) {
+      current = next;
+      displayCard();
+      if (manual) status.textContent = cards[current].querySelector('h4').textContent;
+    }
+    if (reducedMotion.matches) return;
+    const end = advance ? -direction : 0;
+    const options = {duration: Math.max(100, 260 * Math.abs(end - offset)), easing: 'cubic-bezier(.22,.68,.22,1)'};
+    for (const [card, start] of [[from, 0], [to, direction]]) {
+      card.animate([
+        {transform: position(start + offset), visibility: 'visible'},
+        {transform: position(start + end), visibility: 'visible'}
+      ], options);
     }
   }
 
   function schedule() {
     clearTimeout(timer);
-    if (!visible || paused || frozen || readingWithPointer || readingWithKeyboard || reducedMotion.matches || document.hidden) return;
-    timer = setTimeout(() => {
-      if (document.hidden || frozen) return;
-      current = (current + 1) % cards.length;
-      displayCard();
-      schedule();
-    }, dwell);
+    if (!manual && visible && !hovered && !document.hidden && !reducedMotion.matches) {
+      timer = setTimeout(() => {
+        settle(1);
+        schedule();
+      }, 6000);
+    }
   }
 
-  playback.addEventListener('click', () => {
-    paused = !paused;
-    if (!paused) {
-      // An explicit restart takes effect while the same pointer or focus remains inside.
-      readingWithPointer = false;
-      readingWithKeyboard = false;
+  function takeControl() {
+    manual = true;
+    clearTimeout(timer);
+  }
+
+  function cancelGesture() {
+    if (!gesture) return;
+    const {id} = gesture;
+    gesture = null;
+    ignoreClick = true;
+    catalogue.classList.remove('is-dragging');
+    clearMotion();
+    if (control.hasPointerCapture(id)) control.releasePointerCapture(id);
+  }
+
+  control.addEventListener('pointerdown', event => {
+    if (!event.isPrimary) {
+      cancelGesture();
+      return;
     }
-    displayCard();
-    schedule();
+    if (event.button !== 0) return;
+    takeControl();
+    clearMotion();
+    ignoreClick = false;
+    gesture = {id:event.pointerId, x:event.clientX, y:event.clientY, width:control.clientWidth, axis:null, offset:0};
+    control.setPointerCapture(event.pointerId);
   });
-  catalogue.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    readingWithPointer = true;
-    schedule();
+
+  function trackPointer(event) {
+    if (!gesture || event.pointerId !== gesture.id) return;
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    if (!gesture.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= 8) {
+      gesture.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      ignoreClick = true;
+    }
+    if (gesture.axis !== 'x') return;
+    const offset = Math.max(-1, Math.min(1, dx / gesture.width));
+    gesture.offset = offset;
+    if (reducedMotion.matches) return;
+    catalogue.classList.add('is-dragging');
+    const direction = offset < 0 ? 1 : -1;
+    const neighbour = cards[adjacent(direction)];
+    cards[current].style.transform = position(offset);
+    for (const card of cards) card.classList.toggle('is-neighbour', card === neighbour);
+    neighbour.style.transform = position(direction + offset);
+  }
+
+  control.addEventListener('pointermove', trackPointer);
+  control.addEventListener('pointerup', event => {
+    if (!gesture || event.pointerId !== gesture.id) return;
+    trackPointer(event);
+    const {axis, offset, width} = gesture;
+    gesture = null;
+    catalogue.classList.remove('is-dragging');
+    if (axis === 'x') {
+      const advance = Math.abs(offset * width) >= Math.min(64, width * .12);
+      settle(offset < 0 ? 1 : -1, offset, advance);
+    }
   });
-  catalogue.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    readingWithPointer = false;
-    schedule();
+  control.addEventListener('pointercancel', cancelGesture);
+  control.addEventListener('lostpointercapture', cancelGesture);
+  control.addEventListener('click', event => {
+    if (ignoreClick && event.detail !== 0) return;
+    takeControl();
+    settle(1);
   });
-  catalogue.addEventListener('focusin', (event) => {
-    if (catalogue.contains(event.relatedTarget) || !event.target.matches(':focus-visible')) return;
-    readingWithKeyboard = true;
-    schedule();
+  control.addEventListener('focus', takeControl);
+  control.addEventListener('keydown', event => {
+    if (event.key === 'Escape') cancelGesture();
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    takeControl();
+    cancelGesture();
+    settle(event.key === 'ArrowLeft' ? -1 : 1);
   });
-  catalogue.addEventListener('focusout', (event) => {
-    if (catalogue.contains(event.relatedTarget)) return;
-    readingWithKeyboard = false;
-    schedule();
+
+  catalogue.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { hovered = true; schedule(); }
+  });
+  catalogue.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') { hovered = false; schedule(); }
   });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= .35;
     schedule();
   }, {threshold:[0, .35]}).observe(catalogue);
   document.addEventListener('visibilitychange', schedule);
-  document.addEventListener('freeze', () => {
-    frozen = true;
-    clearTimeout(timer);
-  });
-  document.addEventListener('resume', () => {
-    frozen = false;
-    schedule();
-  });
-  window.addEventListener('pagehide', () => clearTimeout(timer));
+  window.addEventListener('pagehide', () => { cancelGesture(); clearTimeout(timer); });
   window.addEventListener('pageshow', schedule);
   reducedMotion.addEventListener('change', () => {
-    const leavingCard = !reducedMotion.matches && cards.some(card => card.contains(document.activeElement));
-    if (leavingCard) paused = true;
-    displayCard();
-    if (leavingCard) playback.focus({preventScroll:true});
+    cancelGesture();
+    clearMotion();
     schedule();
   });
+  catalogue.classList.add('is-interactive');
+  hint.hidden = false;
+  control.hidden = false;
   displayCard();
 }
 initFleetCatalogue();

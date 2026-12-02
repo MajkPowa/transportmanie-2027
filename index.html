@@ -9,10 +9,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline' file:; script-src 'self' file: 'sha256-ErY9BSZQaZivRYzqf4sIniiBUjrGp07ojqwy9WLffxY='; font-src 'self' data: file:; media-src 'self' data: file:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <link rel="icon" type="image/svg+xml" href="aktiva/transportmanie-symbol.svg">
   <link rel="preload" as="image" href="aktiva/film/60/film-uvod-prvni.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styl.css?v=ec115ad63c44">
+  <link rel="stylesheet" href="styl.css?v=52ef38b91c05">
   <script defer src="film.js?v=fb4a50c99881"></script>
   <script defer src="aktiva/scrollcraft.js"></script>
-  <script defer src="web.js?v=ea8d2eaac224"></script>
+  <script defer src="web.js?v=cd2056528cd1"></script>
   <title>Transportmanie | Přeprava po Česku a v EU</title>
 </head>
 <body id="zacatek" class="cesta-filmem">
@@ -93,8 +93,11 @@
       </div>
       <div class="wrap catalogue-wrap" data-sc-act="flow">
         <div class="catalogue-lead"><h3>Dodávky s plachtou</h3><p>Do Movana se vejde devět europalet, do Masteru o jednu víc. Obě dodávky můžete nakládat zezadu i z boku. <a class="ink-link rental-entry" href="#poptavka" data-rental-entry>Poptat pronájem vozidla <i class="arrow ne" aria-hidden="true"></i></a></p></div>
+        <p class="fleet-hint" hidden>Tažením nebo kliknutím vyberete vůz a zastavíte střídání.</p>
         <div class="fleet-layout" role="group" aria-label="Dodávky a jejich rozměry">
-          <button type="button" class="fleet-playback" aria-controls="fleet-cards" hidden>Pozastavit střídání</button>
+          <button type="button" class="fleet-gesture" aria-controls="fleet-cards" aria-label="Zobrazit další vůz" aria-describedby="fleet-keys" hidden></button>
+          <span id="fleet-keys" hidden>Mezi vozy se můžete pohybovat také šipkami doleva a doprava.</span>
+          <span class="fleet-announcement" role="status" aria-atomic="true"></span>
           <div class="fleet-cards" id="fleet-cards">
             <article class="fleet-card" aria-labelledby="typ-movano">
               <div class="drawing"><div class="drawing-viewport"><img src="aktiva/opel-movano.svg" loading="lazy" decoding="async" width="760" height="236" alt="Boční profil vozu Opel Movano s plachtovou nástavbou"></div></div>
