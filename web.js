@@ -140,7 +140,7 @@ window.addEventListener('pageshow', updateFilm);
 
 // One accessible heading, with the printed letters individually available for the wave.
 const title = one('#hero-title');
-title.setAttribute('aria-label', 'V rytmu silnice.');
+title.setAttribute('aria-label', Array.from(title.children, line => line.textContent.trim()).join(' '));
 for (const line of title.children) {
   const characters = Array.from(line.textContent);
   line.setAttribute('aria-hidden', 'true');
@@ -407,13 +407,13 @@ const transportHint = notes.placeholder;
 const noteDrafts = {transport: '', rental: ''};
 const czechDate = new Intl.DateTimeFormat('cs-CZ', {day:'numeric', month:'numeric', year:'numeric', timeZone:'UTC'});
 const missingMessages = {
-  origin: 'Doplňte místo nakládky.',
-  destination: 'Doplňte místo vykládky.',
-  cargo: 'Vyberte druh nákladu.',
-  'vehicle-kind': 'Popište požadovaný typ vozidla.',
-  'rental-start': 'Zadejte datum začátku pronájmu.',
-  'rental-end': 'Zadejte datum konce pronájmu.',
-  email: 'Doplňte kontaktní e-mail.'
+  origin: 'Napište, kde má řidič zásilku vyzvednout.',
+  destination: 'Napište, kam má řidič zásilku doručit.',
+  cargo: 'Vyberte typ přepravy.',
+  'vehicle-kind': 'Napište, jaké vozidlo potřebujete.',
+  'rental-start': 'Vyberte první den pronájmu.',
+  'rental-end': 'Vyberte poslední den pronájmu.',
+  email: 'Doplňte ukázkovou e-mailovou adresu.'
 };
 
 function updateDateLimits() {
@@ -428,12 +428,12 @@ function validate(field) {
   let message = '';
   if (field.validity.badInput) message = field.type === 'date' ? 'Zadejte celé datum.' : 'Zadejte platné číslo.';
   else if (!field.value.trim()) message = field.required ? missingMessages[field.id] : '';
-  else if (field.type === 'email' && field.validity.typeMismatch) message = 'E-mail zadejte například jako ukazka@example.com.';
-  else if (field === rentalStart && field.validity.rangeUnderflow) message = 'Začátek pronájmu zvolte dnes nebo později.';
-  else if (field === rentalEnd && field.validity.rangeUnderflow) message = 'Konec pronájmu zvolte nejdříve v den začátku a nejdříve dnes.';
-  else if (field === deliveryDate && field.validity.rangeUnderflow) message = 'Vykládka může proběhnout nejdříve v den nakládky.';
-  else if (field.id === 'cargo-weight' && !(field.valueAsNumber > 0)) message = 'Hmotnost v kilogramech musí být větší než nula.';
-  else if (field.id === 'pallet-count' && (!Number.isSafeInteger(field.valueAsNumber) || field.valueAsNumber < 0)) message = 'Počet palet zadejte jako celé nezáporné číslo.';
+  else if (field.type === 'email' && field.validity.typeMismatch) message = 'Zadejte e-mail ve tvaru ukazka@example.com.';
+  else if (field === rentalStart && field.validity.rangeUnderflow) message = 'Vyberte dnešní nebo pozdější datum.';
+  else if (field === rentalEnd && field.validity.rangeUnderflow) message = 'Zvolte ' + czechDate.format(new Date(rentalEnd.min + 'T00:00:00Z')) + ' nebo pozdější datum.';
+  else if (field === deliveryDate && field.validity.rangeUnderflow) message = 'Vyberte den nakládky nebo pozdější datum.';
+  else if (field.id === 'cargo-weight' && !(field.valueAsNumber > 0)) message = 'Zadejte hmotnost větší než 0 kg.';
+  else if (field.id === 'pallet-count' && (!Number.isSafeInteger(field.valueAsNumber) || field.valueAsNumber < 0)) message = 'Zadejte počet palet jako celé číslo od nuly výš.';
   else if (field.type === 'tel' && (!/^\+?[\d\s()./-]+$/.test(field.value.trim()) || !/^\d{4,15}$/.test(field.value.replace(/\D/g, '')))) message = 'Zadejte telefonní číslo včetně případné předvolby.';
   field.setAttribute('aria-invalid', String(Boolean(message)));
   document.getElementById(field.id + '-error').textContent = message;
@@ -473,8 +473,8 @@ function setRequestMode(mode) {
     row.querySelectorAll('input, select').forEach((field) => { field.disabled = rental; });
   });
   one('#form-title em').textContent = rental ? 'pronájem.' : 'přepravu.';
-  requestGuide.textContent = rental ? 'Uveďte požadovaný typ vozidla a termín pronájmu. Dostupnost, sazby a podmínky vyžadují potvrzení. Zkušební zadání se po obnovení stránky smaže.' : transportGuide;
-  notes.placeholder = rental ? 'Například požadavek na výbavu nebo místo převzetí' : transportHint;
+  requestGuide.textContent = rental ? 'Jaké vozidlo potřebujete a na jak dlouho? Do poznámky můžete připsat, kde byste ho chtěli převzít.' : transportGuide;
+  notes.placeholder = rental ? 'Např. místo převzetí nebo vybavení vozidla' : transportHint;
   updateDateLimits();
   clearErrors();
 }
@@ -513,9 +513,9 @@ form.addEventListener('submit', (event) => {
   }
   statusMessage.textContent = '';
   const recap = form.dataset.mode === 'rental'
-    ? ['Pronájem vozidla', one('#vehicle-kind').value.trim(), czechDate.format(rentalStart.valueAsDate) + ' – ' + czechDate.format(rentalEnd.valueAsDate)]
-    : ['Přeprava', one('#origin').value.trim() + ' → ' + one('#destination').value.trim(), one('#cargo').value];
-  recap.push(one('#email').value.trim());
+    ? ['Pronájem vozidla', one('#vehicle-kind').value.trim(), 'Termín: ' + czechDate.format(rentalStart.valueAsDate) + ' – ' + czechDate.format(rentalEnd.valueAsDate)]
+    : [one('#cargo').value, 'Trasa: ' + one('#origin').value.trim() + ' → ' + one('#destination').value.trim()];
+  recap.push('E-mail: ' + one('#email').value.trim());
   if (form.dataset.mode === 'transport') {
     for (const field of transportDetails.querySelectorAll('input')) {
       if (!field.value.trim()) continue;
@@ -525,7 +525,7 @@ form.addEventListener('submit', (event) => {
       recap.push(field.labels[0].textContent + ': ' + value);
     }
   }
-  if (notes.value.trim()) recap.push(notes.value.trim());
+  if (notes.value.trim()) recap.push('Poznámka: ' + notes.value.trim());
   one('#recap').textContent = recap.join(' · ');
   success.hidden = false;
   form.hidden = true;
