@@ -8,6 +8,7 @@
   --signal:var(--pumpkin); --rust:var(--clay); --ink:var(--black); --sub:#5D4941; --fog:#DAD0C9;
   --line:#B3A098; --dark-line:#65524B; --display:'Barlow Condensed','Arial Narrow',sans-serif;
   --body:Barlow,'Segoe UI',sans-serif; --mono:Consolas,'Courier New',monospace;
+  --card-shadow:0 6px 6px -4px #26140a62,0 13px 20px -10px #24160c85;
   --control-radius:14px; --header-height:76px; --ease:cubic-bezier(.22,1,.36,1); --pad:clamp(20px,5vw,84px);
 }
 *{box-sizing:border-box}
@@ -363,7 +364,7 @@ body:has(dialog[open]){overflow:hidden}
 .trust-list>div+div {margin:0;border-top-color:#B3A098}
 .trust-list h3 {font:700 clamp(25px,2.25vw,40px)/1.08 var(--display);margin-bottom:8px}
 .career {display:grid;grid-template-columns:1fr;position:relative;isolation:isolate;min-height:clamp(480px,72svh,780px);align-content:center;overflow:hidden}
-.career-scene {position:absolute;inset:0;z-index:-1;overflow:hidden;background:#181215}
+.career-scene {position:absolute;inset:0;z-index:-2;overflow:hidden;background:#181215}
 .career-image {position:absolute;inset:0;min-height:0;aspect-ratio:auto;background:#2d2221 url("aktiva/za-volantem.webp") center center/cover no-repeat}
 .career-scene::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#181215e8 0%,#181215b0 30%,transparent 73%),linear-gradient(0deg,#18121588,transparent 58%)}
 .career-text {width:min(100%,1600px);margin-inline:auto;padding:clamp(50px,7.5vw,110px) var(--pad)}
@@ -521,7 +522,13 @@ body:has(dialog[open]){overflow:hidden}
  .world-flight.is-scrubbed {height:calc(300svh - var(--header-height))}
  .is-scrubbed .world-stage {position:sticky;top:var(--header-height);height:calc(100svh - var(--header-height))}
  .sc-ready .road-center {stroke-dasharray:1;stroke-dashoffset:clamp(0,calc(1.43 - 2.4 * var(--sc-p,1)),1)}
- .sc-ready .career-scene {clip-path:inset(0 clamp(0%,calc(13% - 25% * var(--sc-p,.6)),13%))}
+ /* The right-hand panel clears the film halfway through the scene; its shadow follows it offscreen. */
+ .sc-ready .career::after {
+   content:"";position:absolute;inset:0 auto 0 100%;width:13%;z-index:-1;pointer-events:none;
+   background:var(--clay);border-left:1px solid #f1c7a92b;
+   box-shadow:-3px 0 5px -2px #160c08aa,-11px 0 22px -6px #160c0873;
+   transform:translateX(clamp(-100%,calc((var(--sc-p,1) / .52 - 1) * 100%),40px));
+ }
  .sc-ready .career-image {scale:clamp(1,calc(1.11 - .15 * var(--sc-p,.6)),1.11)}
  .sc-ready .terminus::before {transform:scaleX(clamp(.08,var(--finish,1),1))}
  .sc-ready .terminus .wordmark img {transform:translateY(clamp(0px,calc(36px * (1 - var(--finish,1))),70px))}
@@ -570,11 +577,6 @@ body:has(dialog[open]){overflow:hidden}
 @media (max-width:650px) {
  .career-scene {background-position:71% center}
 }
-
-@media (prefers-reduced-motion:no-preference) {
- .sc-ready .career-scene {clip-path:inset(0 clamp(0%,calc(13% - 25% * var(--sc-p,.6)),13%) 0 0)}
-}
-
 
 .world-caption {background:#181215;color:#FCF9F6;border:0}
 .fleet-select button {border-radius:8px}
@@ -799,7 +801,7 @@ html {scroll-padding-top:var(--nav-clear)}
 .trust .trust-list>.brief-card {
   position:relative;display:flex;flex-direction:column;isolation:isolate;overflow:hidden;
   margin:0;padding:8px;min-width:0;background:#f4efeb;color:var(--black);
-  border:1px solid #fff4ea99;border-radius:22px;box-shadow:0 6px 6px -4px #26140a62,0 13px 20px -10px #24160c85;
+  border:1px solid #fff4ea99;border-radius:22px;box-shadow:var(--card-shadow);
 }
 .trust .brief-photo {
   overflow:hidden;position:relative;float:none;flex:none;width:100%;height:clamp(130px,21svh,240px);
@@ -990,6 +992,7 @@ html {scroll-padding-top:var(--nav-clear)}
   overflow:hidden;
   border:1px solid var(--record-line);
   border-radius:clamp(16px,1.6vw,25px);
+  box-shadow:var(--card-shadow);
   background:#fcf9f5;
 }
 .carrier-record-company {
