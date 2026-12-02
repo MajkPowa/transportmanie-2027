@@ -1,0 +1,27 @@
+Transportmanie 2027 — původ obrazových podkladů prezentačního konceptu
+
+Ilustrační fotografie Pexels
+Jon Champaigne, Pexels 40650628, road-dusk.jpg.
+Artem Balashevsky, Pexels 18290480, road-dawn.jpg.
+Pět fotografií služeb od Tima Miroshnichenka odpovídá snímkům na původním webu podle názvů a identifikátorů. Z obrazových souborů publikovaných Pexels vznikly místní verze ve WebP. Zachycení lidé ilustrují službu.
+6169057 — aktiva/prevzeti-zasilky.webp
+https://www.pexels.com/photo/man-in-black-jacket-and-white-helmet-sitting-on-chair-6169057/
+6169056 — aktiva/paletova-preprava.webp
+https://www.pexels.com/photo/man-in-blue-jacket-and-blue-denim-jeans-sitting-on-brown-cardboard-box-6169056/
+6169591 — aktiva/kusova-preprava.webp
+https://www.pexels.com/photo/man-in-blue-t-shirt-standing-beside-white-van-6169591/
+6169576 — aktiva/expresni-preprava.webp
+https://www.pexels.com/photo/white-and-black-box-on-brown-wooden-table-6169576/
+6169026 — aktiva/stehovani.webp, zdrojový obraz 1100 × 1650 px.
+https://www.pexels.com/photo/brown-cardboard-box-on-brown-wooden-shelf-6169026/
+https://www.pexels.com/license/
+
+Čtyři detaily palety, bedny, ocelového svitku a ruky na volantu vznikly pro tento návrh pomocí ImageGen. Filmové záběry vznikly pro tento koncept pomocí Seedance 2.5. Zobrazené sklady a vozidla jsou ilustrační.
+
+Oranžový štít TEG a nápis TRANSPORTMANIE jsou nově vytvořenou výtvarnou interpretací pro tuto prezentaci. Červený štít původní firmy s dvojřádkovým názvem zachycuje portfolio autora historického webu. Obraz z portfolia a fotografie z původní galerie zůstávají u svých vydavatelů.
+https://www.eline.cz/cz/reference/teg-transport---mezinarodni-a-vnitrostatni-preprava/160.html
+https://web.archive.org/web/20260720161926/https://www.transportmanie.cz/
+
+Izometrická krajina, schéma cesty a technické ilustrace obou typů vozidel vznikly pro tento prototyp. Označení Opel Movano a Renault Master a uváděné parametry pocházejí z archivního webu provozovatele.
+
+Písma Barlow a Barlow Condensed podléhají SIL Open Font License 1.1. Úplná znění jsou přiložena ve složce aktiva. Pro Scroll Craft platí licence MIT v souboru scrollcraft-LICENSE.txt.
