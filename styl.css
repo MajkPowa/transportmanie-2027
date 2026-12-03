@@ -1096,3 +1096,232 @@ html {scroll-padding-top:var(--nav-clear)}
 @media (max-width:650px) {
   .cargo-story:nth-child(4) {--card-inset:30px}
 }
+
+/* Firemní přeprava: trasa, výběr služby a podklady pro nákup. */
+.firemni-web {
+  --sheet:#faf8f4; --rule:#d8d1c6; --muted:#564c44;
+  --pad:clamp(20px,5vw,76px); background:var(--sheet);
+}
+.firemni-web .wrap {max-width:1450px}
+.firemni-web .masthead {width:min(1370px,calc(100% - var(--nav-side) * 2));border-color:#423c36}
+.firemni-web .main-nav .nav-quote {border:1px solid #a79888;border-radius:999px;padding:8px 19px}
+.firemni-web .main-nav .nav-quote:is(:hover,:focus-visible) {background:var(--white);color:var(--black)}
+.firemni-web .hero {background:var(--sheet);color:var(--ink);--travel:0px}
+.firemni-web .hero::after,.firemni-web .hero .road-edge,.firemni-web .hero-story::before {display:none}
+.firemni-web .hero .hero-stage {position:relative;inset:auto;overflow:visible;background:var(--sheet);padding-top:var(--nav-clear)}
+.firemni-web .hero.film-ready .hero-inner,.firemni-web .hero .hero-inner {display:block;min-height:0}
+.firemni-web .hero .hero-story {width:auto;padding:clamp(28px,3.55vw,57px) 0 clamp(23px,2.1vw,34px);margin:0}
+.firemni-web .hero h1 {
+  display:flex;align-items:baseline;justify-content:center;gap:.19em;white-space:nowrap;
+  font:700 clamp(67px,7.9vw,124px)/.98 var(--display);letter-spacing:-.043em;
+  color:var(--black);text-transform:none;text-shadow:none;text-align:center;
+}
+.firemni-web .hero h1 em {color:var(--clay)}
+.firemni-web .hero .hero-pictures {
+  position:relative;inset:auto;z-index:auto;width:min(calc(100% - 2 * var(--nav-side)),1370px);
+  height:clamp(220px,24vw,365px);margin:0 auto;border-radius:17px;overflow:hidden;
+}
+.firemni-web .hero .hero-pictures::after {display:none}
+.firemni-web .hero .hero-pictures :is(img,canvas) {object-position:55% 48%;object-fit:cover}
+.firemni-web .dispatch-wrap {position:relative;z-index:1;margin-top:-35px}
+.dispatch-box {
+  display:flex;align-items:center;gap:12px;padding:18px 22px;
+  background:#fffefa;border:1px solid #c8c0b4;border-radius:15px;
+  box-shadow:0 2px 6px #30241b12,0 12px 30px -14px #30241b56;
+}
+#route-start {display:flex;align-items:stretch;gap:12px;flex:1;min-width:0}
+.route-field {
+  position:relative;min-width:0;flex:1;display:grid;grid-template-columns:18px minmax(0,1fr);
+  column-gap:10px;align-content:center;row-gap:1px;border-right:1px solid var(--rule);padding:3px 12px 3px 3px;
+  color:#342b25;text-align:left;font:600 13px/1.3 var(--body);cursor:text;
+}
+.route-field>span:nth-child(2) {grid-column:2}
+.route-field input {
+  grid-column:2;width:100%;min-width:0;padding:2px 0;border:0;border-radius:2px;background:transparent;
+  font:600 clamp(17px,1.42vw,22px)/1.3 var(--body);color:var(--ink);
+}
+.route-field input::placeholder {color:#625950;opacity:1;font-weight:400}
+.route-stop {grid-row:1/3;align-self:center;justify-self:center;width:12px;height:12px;border:2px solid var(--clay)}
+.start-stop {border-radius:50%}
+.end-stop {background:var(--clay);box-shadow:inset 0 0 0 2px #fffefa;border-radius:2px}
+.firemni-web .dispatch-box :focus-visible {outline:3px solid var(--clay);outline-offset:3px}
+.firemni-web .dispatch-box .btn {
+  flex:none;justify-content:center;font:600 16px/1.25 var(--body);min-height:49px;align-self:center;
+  padding:12px clamp(15px,1.6vw,28px);width:auto;border-radius:12px;
+}
+.firemni-web .dispatch-box .hero-actions {display:flex;align-items:center;flex-wrap:wrap;width:auto;gap:12px;margin:0}
+.firemni-web .dispatch-box .hero-rental {color:var(--ink);background:transparent;border:1px solid #aaa195}
+.firemni-web .dispatch-box .hero-rental:is(:hover,:focus-visible) {background:#f3ece3}
+.dispatch-facts {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;
+  padding:clamp(20px,2.4vw,36px) 0;border-bottom:1px solid var(--rule);
+}
+.dispatch-facts>div {display:flex;flex-flow:row wrap;gap:3px 14px;align-items:baseline;justify-content:center;padding:0 12px}
+.dispatch-facts>div+div {border-left:1px solid var(--rule)}
+.dispatch-facts dt {color:var(--muted);font:400 15px/1.38 var(--body)}
+.dispatch-facts dd {font:700 clamp(21px,1.86vw,30px)/1.2 var(--display);font-variant-numeric:tabular-nums}
+.firemni-web .cargo-chapter,.firemni-web .carrier-records,.firemni-web .inquiry {background:var(--sheet)}
+.firemni-web .cargo-chapter::before,.firemni-web .cargo-chapter::after {display:none}
+.firemni-web .cargo-chapter .cargo-spread {padding-block:clamp(42px,4.4vw,74px)}
+.firemni-web .cargo-chapter .cargo-intro {
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(200px,.75fr);
+  align-items:end;gap:16px 46px;margin:0 0 clamp(20px,2.2vw,34px);
+}
+.firemni-web .cargo-chapter .cargo-intro h2,.firemni-web .world-heading h2,
+.firemni-web .carrier-records h2,.firemni-web .route-stage #map-title,
+.firemni-web .trust .chapter-title,.firemni-web .career-text .chapter-title,.firemni-web .inquiry .form-intro #form-title {
+  max-width:none;margin:0;font:700 clamp(44px,4.8vw,78px)/1.02 var(--display);letter-spacing:-.033em;text-transform:none;
+}
+.firemni-web .chapter-title em {display:inline;color:var(--clay);font-style:normal;font-weight:700}
+.firemni-web .cargo-chapter .cargo-intro h2 {grid-row:auto;grid-column:auto}
+.firemni-web .cargo-chapter .cargo-intro p {grid-row:auto;grid-column:auto;align-self:end;justify-self:end;max-width:32ch;margin:0 0 3px;font:400 17px/1.45 var(--body);color:var(--muted)}
+.firemni-web .cargo-stories {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.4vw,24px);padding:0}
+.firemni-web .cargo-story {
+  position:relative;inset:auto;min-height:clamp(205px,17vw,265px);padding-block:24px;
+  border-radius:16px;box-shadow:0 2px 5px #271c101a,0 7px 15px -9px #30271f65;
+}
+.firemni-web .cargo-story::before {background:linear-gradient(90deg,transparent 0%,#08070630 16%,#080706db 53%,#080706ee 100%)}
+.firemni-web .cargo-caption {width:52%;margin-right:5%;text-shadow:none}
+.firemni-web .cargo-caption h3 {font-size:clamp(30px,3.15vw,49px);line-height:1.04;letter-spacing:-.025em;text-transform:none}
+.firemni-web .cargo-caption p {font:400 clamp(15px,1.14vw,18px)/1.42 var(--body);margin-top:10px}
+.firemni-web .cargo-choice::after {content:"";position:absolute;inset:0}
+.firemni-web .fleet {padding:0 0 clamp(36px,4.2vw,70px);background:#151618}
+.firemni-web .world-flight,.firemni-web .world-flight.is-scrubbed {height:auto;background:transparent}
+.firemni-web .world-flight .world-stage {
+  display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);align-items:stretch;gap:clamp(24px,4.3vw,75px);
+  position:relative;inset:auto;width:min(100%,1450px);height:auto;min-height:0;overflow:visible;margin:auto;
+  padding:clamp(42px,4.85vw,78px) var(--pad) 0;background:transparent;
+}
+.firemni-web .world-stage::after,.firemni-web .world-heading::before {display:none}
+.firemni-web .world-stage .world-heading {position:static;order:0;grid-column:1;grid-row:1;width:auto;margin:0;padding:0;min-width:0}
+.firemni-web .world-heading h2 em,.firemni-web .form-intro #form-title em {color:var(--signal)}
+.firemni-web .world-heading>p {max-width:54ch;margin:12px 0 20px;color:#e0d9ce}
+.firemni-web .world-stage .world-art {
+  position:relative;grid-column:2;grid-row:1;inset:auto;z-index:auto;min-height:0;width:100%;height:auto;
+  aspect-ratio:auto;overflow:hidden;align-self:stretch;border-radius:14px;background:#282727;
+}
+.firemni-web .world-stage .world-art :is(img,canvas) {object-fit:cover}
+.vehicle-compare {border-collapse:collapse;width:100%;color:#fcf9f6;line-height:1.32;font-size:clamp(15px,1.18vw,19px);font-variant-numeric:tabular-nums}
+.vehicle-compare :is(th,td) {padding:10px 6px;border-bottom:1px solid #494644;text-align:right}
+.vehicle-compare :is(th,td):first-child {padding-left:0;text-align:left}
+.vehicle-compare tr>:last-child {padding-right:0}
+.vehicle-compare thead th {font-weight:600;color:#ffab73;border-top:1px solid #655c55}
+.vehicle-compare tbody th {font-weight:400;color:#ded6cf}
+.vehicle-compare td {font-weight:600}
+.firemni-web .catalogue-wrap {padding-top:clamp(28px,3.5vw,55px)}
+.firemni-web .catalogue-lead {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 20px;margin:0 0 10px}
+.firemni-web .catalogue-lead h3 {font:700 clamp(29px,2.7vw,43px)/1.1 var(--display);letter-spacing:-.02em;text-transform:none}
+.firemni-web .catalogue-lead .rental-entry {align-items:center;margin:0}
+.firemni-web .fleet-hint {margin-bottom:12px;text-align:left}
+.firemni-web .fleet-card .drawing {border-radius:13px;background-color:#272321}
+.firemni-web .carrier-records {padding-block:clamp(48px,5.1vw,84px)}
+.firemni-web .carrier-records-grid {margin-top:clamp(20px,2.1vw,35px)}
+.firemni-web .road-movie {height:clamp(155px,17vw,275px)}
+.firemni-web .route-approach {height:clamp(25px,3.2vw,48px);margin:0}
+.firemni-web .route-scroll.is-directed {height:180svh}
+.firemni-web .route-stage #map-title {margin:0 0 20px}
+.firemni-web .trust .chapter-title em,.firemni-web .career .chapter-title em {color:inherit}
+.firemni-web .trust-heading {margin-bottom:24px}
+.firemni-web .brief-copy h3 {text-transform:none}
+.firemni-web .career {min-height:clamp(310px,31vw,495px);align-content:center}
+.firemni-web .career-text {padding-block:clamp(36px,4vw,70px)}
+.firemni-web .career-text p {margin-top:14px}
+.firemni-web .career-text .btn {margin-top:20px}
+.firemni-web .inquiry {padding-block:clamp(42px,5vw,80px)}
+.firemni-web .inquiry::before {display:none}
+.firemni-web .inquiry .form-layout {max-width:calc(1450px - 2 * var(--pad));border-radius:18px}
+.firemni-web .inquiry .form-intro #form-title {margin-bottom:18px}
+.firemni-web .request-mode legend {font-size:clamp(28px,2.5vw,40px);text-transform:none}
+.firemni-web .inquiry .form-note {border-bottom-style:solid}
+.firemni-web .dispatch-confirm {border-top-style:solid}
+.firemni-web .request-recap {margin:20px 0 0}
+.firemni-web .success #recap {border:0;padding:0}
+.request-recap>div {display:grid;grid-template-columns:minmax(100px,.65fr) minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.request-recap dt {color:var(--muted);font-weight:400}
+.request-recap dd {color:var(--ink);font-weight:600;white-space:pre-line;overflow-wrap:anywhere}
+.firemni-web .success-actions {flex-wrap:wrap;gap:10px 20px}
+.firemni-web .terminus::before {height:2px}
+.firemni-web .terminus .foot {display:grid;grid-template-columns:1fr 1.2fr auto;align-items:center;gap:18px 24px;padding-block:42px}
+.firemni-web .terminus .foot .wordmark {grid-column:auto;width:min(100%,230px)}
+.firemni-web .terminus .wordmark img {height:auto;max-height:none;transform:none}
+.firemni-web .terminus .foot p {grid-column:auto;grid-row:auto;color:#fcf9f6}
+.foot-links {display:flex;gap:5px 20px;align-items:center;flex-wrap:wrap}
+.foot-links a {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.foot-links a:hover {color:var(--signal)}
+.firemni-web .foot small {grid-column:1/-1;color:#e4d8cf}
+@media (max-width:1000px) {
+  .dispatch-box {padding:14px;gap:8px}
+  #route-start {gap:8px}
+  .route-field {column-gap:5px;padding-right:8px}
+  .firemni-web .dispatch-box .btn {padding-inline:13px;font-size:15px}
+  .dispatch-facts>div {flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}
+}
+@media (max-width:740px) {
+  .firemni-web .main-nav .nav-quote {align-self:stretch;padding:10px 0;border:0;color:var(--pumpkin)}
+  .firemni-web .hero .hero-story {padding:19px 0 21px}
+  .firemni-web .hero h1 {display:block;white-space:normal;font-size:clamp(53px,10.5vw,76px);line-height:.95}
+  .firemni-web .hero .hero-pictures {height:clamp(155px,37vw,225px);width:calc(100% - 2 * var(--nav-side));border-radius:13px}
+  .firemni-web .dispatch-wrap {margin-top:-17px}
+  .dispatch-box {display:grid;grid-template-columns:1fr;padding:13px 15px 9px;gap:2px}
+  #route-start {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .route-field {border:1px solid #c8c0b4;border-radius:8px;padding:8px;grid-template-columns:12px minmax(0,1fr);column-gap:6px}
+  .route-field input {font-size:16px}
+  #route-start .primary {grid-column:1/-1}
+  .firemni-web .dispatch-box .btn {min-height:44px}
+  .firemni-web .dispatch-box .hero-actions {display:flex;justify-content:center}
+  .firemni-web .dispatch-box .hero-rental {border-color:transparent;padding-block:8px}
+  .dispatch-facts {padding:17px 0}
+  .dispatch-facts>div {padding:0 5px}
+  .dispatch-facts dt {font-size:13px}
+  .dispatch-facts dd {font-size:clamp(17px,3.8vw,23px)}
+  .firemni-web .cargo-chapter .cargo-intro {display:block;margin-bottom:20px}
+  .firemni-web .cargo-chapter .cargo-intro p {max-width:38ch;margin-top:8px;font-size:16px}
+  .firemni-web .cargo-stories {grid-template-columns:1fr}
+  .firemni-web .cargo-story {min-height:clamp(175px,35vw,230px)}
+  .firemni-web .cargo-caption {width:56%}
+  .firemni-web .world-flight .world-stage {grid-template-columns:1fr;gap:21px}
+  .firemni-web .world-stage .world-art {grid-row:2;grid-column:1;aspect-ratio:2.6}
+  .firemni-web .world-stage .world-heading {grid-column:1}
+  .vehicle-compare :is(th,td) {padding-block:9px}
+  .firemni-web .terminus .foot {grid-template-columns:1fr;gap:14px;padding-block:30px}
+}
+@media (max-width:480px) {
+  #route-start {grid-template-columns:minmax(0,1fr);gap:7px}
+  .route-field {grid-template-columns:14px minmax(80px,.8fr) minmax(0,1.45fr);column-gap:6px;min-height:47px}
+  .route-field .route-stop {grid-row:1}
+  .route-field>span:nth-child(2) {align-self:center}
+  .route-field input {grid-column:3}
+  .dispatch-facts dt {font-size:12px}
+  .firemni-web .cargo-caption {width:59%}
+  .firemni-web .inquiry .form-layout {width:calc(100% - 24px)}
+  .firemni-web .inquiry .form-column {padding:20px 15px}
+}
+@media (max-width:355px) {
+  .route-field {grid-template-columns:13px minmax(0,1fr)}
+  .route-field .route-stop {grid-row:1/3}
+  .route-field input {grid-column:2}
+  .dispatch-facts dd {font-size:16px}
+}
+@media print {
+  html,body.firemni-web {background:#fff;color:#000}
+  body:has(#success:not([hidden])) > :not(main),
+  body:has(#success:not([hidden])) main > :not(#poptavka),
+  body:has(#success:not([hidden])) .form-intro,
+  body:has(#success:not([hidden])) .success-actions {display:none}
+  .firemni-web .inquiry,.firemni-web .inquiry .form-layout,.firemni-web .inquiry .form-column {
+    display:block;position:static;width:100%;max-width:none;padding:0;margin:0;
+    border:0;border-radius:0;box-shadow:none;background:white;overflow:visible;
+  }
+  .firemni-web .success::before {content:"TRANSPORTMANIE  /  PODKLAD PRO OBJEDNÁVKU";margin-bottom:12pt;font:600 10pt var(--body)}
+  .firemni-web .inquiry .success {display:block;min-height:0}
+  .firemni-web .request-recap>div {break-inside:avoid}
+}
+
+
+@media (min-width:741px) and (max-width:950px) {
+  .firemni-web .masthead .head-inner {padding-inline:19px;gap:14px}
+  .firemni-web .masthead .wordmark img {width:clamp(142px,20vw,175px);height:auto}
+  .firemni-web .masthead .main-nav {gap:clamp(10px,1.8vw,20px)}
+  .firemni-web .main-nav a {white-space:nowrap;font-size:14px}
+  .firemni-web .main-nav .nav-quote {padding-inline:12px}
+}

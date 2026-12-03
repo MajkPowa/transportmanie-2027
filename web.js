@@ -544,7 +544,7 @@ function setRequestMode(mode) {
     row.hidden = rental;
     row.querySelectorAll('input, select').forEach((field) => { field.disabled = rental; });
   });
-  one('#form-title em').textContent = rental ? 'pronájem.' : 'přepravu.';
+  one('#form-title em').textContent = rental ? 'pronájem' : 'přepravu';
   requestGuide.textContent = rental ? 'Jaké vozidlo potřebujete a na jak dlouho? Do poznámky můžete připsat, kde byste ho chtěli převzít.' : transportGuide;
   notes.placeholder = rental ? 'Např. místo převzetí nebo vybavení vozidla' : transportHint;
   updateDateLimits();
@@ -561,10 +561,37 @@ form.querySelectorAll('input[name="request-mode"]').forEach((radio) => {
 all('[data-rental-entry]').forEach((link) => link.addEventListener('click', () => {
   showForm();
   setRequestMode('rental');
+  if (link.closest('.catalogue-wrap')) {
+    const model = one('.fleet-card.is-current h4');
+    if (model) one('#vehicle-kind').value = model.textContent;
+  }
 }));
-one('.hero-actions .primary[href="#poptavka"]').addEventListener('click', () => {
+
+// The route started in the header and the full enquiry share one draft.
+const routeStart = one('#route-start');
+const routeFields = ['origin', 'destination'].map(id => ({
+  quick: document.getElementById('quick-' + id),
+  full: document.getElementById(id)
+}));
+for (const {quick, full} of routeFields) {
+  quick.addEventListener('input', () => {
+    full.value = quick.value;
+    full.dispatchEvent(new Event('input'));
+  });
+  full.addEventListener('input', () => { quick.value = full.value; });
+}
+routeStart.hidden = false;
+one('.route-fallback').hidden = true;
+routeStart.addEventListener('submit', event => {
+  event.preventDefault();
   showForm();
   setRequestMode('transport');
+  for (const {quick, full} of routeFields) full.value = quick.value.trim();
+  if (location.hash !== '#poptavka') history.pushState(null, '', '#poptavka');
+  const next = [one('#origin'), one('#destination'), one('#cargo'), one('#email')].find(field => !field.value) || one('#cargo');
+  form.scrollIntoView({block:'start'});
+  next.focus({preventScroll:true});
+  if (next.getBoundingClientRect().bottom > innerHeight) next.scrollIntoView({block:'center'});
 });
 all('[data-cargo]').forEach((link) => link.addEventListener('click', () => {
   showForm();
@@ -584,31 +611,48 @@ form.addEventListener('submit', (event) => {
     return;
   }
   statusMessage.textContent = '';
-  const recap = form.dataset.mode === 'rental'
-    ? ['Pronájem vozidla', one('#vehicle-kind').value.trim(), 'Termín: ' + czechDate.format(rentalStart.valueAsDate) + ' – ' + czechDate.format(rentalEnd.valueAsDate)]
-    : [one('#cargo').value, 'Trasa: ' + one('#origin').value.trim() + ' → ' + one('#destination').value.trim()];
-  recap.push('E-mail: ' + one('#email').value.trim());
-  if (form.dataset.mode === 'transport') {
+  const rows = [];
+  if (form.dataset.mode === 'rental') {
+    rows.push(['Poptávka', 'Pronájem vozidla'], ['Vozidlo', one('#vehicle-kind').value.trim()],
+      ['Termín', czechDate.format(rentalStart.valueAsDate) + ' – ' + czechDate.format(rentalEnd.valueAsDate)]);
+  } else {
+    rows.push(['Typ přepravy', one('#cargo').value],
+      ['Trasa', one('#origin').value.trim() + ' → ' + one('#destination').value.trim()]);
+    if (one('#frequency').value) rows.push(['Četnost', one('#frequency').value]);
     for (const field of transportDetails.querySelectorAll('input')) {
       if (!field.value.trim()) continue;
       let value = field.value.trim();
       if (field.type === 'date') value = czechDate.format(field.valueAsDate);
-      if (field.type === 'number') value = field.valueAsNumber.toLocaleString('cs-CZ', {maximumSignificantDigits: 15});
-      recap.push(field.labels[0].textContent + ': ' + value);
+      if (field.type === 'number') value = field.valueAsNumber.toLocaleString('cs-CZ', {maximumSignificantDigits:15});
+      rows.push([field.labels[0].textContent, value]);
     }
   }
-  if (notes.value.trim()) recap.push('Poznámka: ' + notes.value.trim());
-  one('#recap').textContent = recap.join(' · ');
+  rows.push(['Firma', one('#company').value.trim()], ['Číslo objednávky', one('#customer-reference').value.trim()],
+    ['E-mail', one('#email').value.trim()], ['Poznámka', notes.value.trim()]);
+  const recap = one('#recap');
+  recap.replaceChildren();
+  for (const [label, value] of rows) {
+    if (!value) continue;
+    const pair = document.createElement('div');
+    const term = document.createElement('dt');
+    const description = document.createElement('dd');
+    term.textContent = label;
+    description.textContent = value;
+    pair.append(term, description);
+    recap.append(pair);
+  }
   success.hidden = false;
   form.hidden = true;
   one('#success-title').focus();
 });
+one('#print-request').addEventListener('click', () => window.print());
 one('#edit-request').addEventListener('click', () => {
   showForm();
   one(form.dataset.mode === 'rental' ? '#vehicle-kind' : '#origin').focus();
 });
 one('#new-request').addEventListener('click', () => {
   form.reset();
+  routeStart.reset();
   transportDetails.open = false;
   noteDrafts.rental = '';
   noteDrafts.transport = '';

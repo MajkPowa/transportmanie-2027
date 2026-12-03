@@ -193,10 +193,11 @@
       [0, 0],
       [boundary('#sluzby'), point('uvod', .98)],
       ...loadingStops,
-      [boundary('#mapa'), point('cesta', .02)],
-      [boundary('#duvera'), point('cesta', .52)],
-      [boundary('#kariera'), point('cesta', .76)],
-      [boundary('#poptavka'), point('vykladka', .13)],
+      [boundary('#dopravce'), point('cesta', .02)],
+      [boundary('#poptavka'), point('cesta', .17)],
+      [boundary('#mapa'), point('cesta', .43)],
+      [boundary('#duvera'), point('vykladka', .4)],
+      [boundary('#kariera'), point('vykladka', .8)],
       [bottom, last]
     ];
     queue();
