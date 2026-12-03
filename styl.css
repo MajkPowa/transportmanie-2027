@@ -71,7 +71,6 @@ p{line-height:1.5}
 .hero h1{font-size:clamp(100px,10.6vw,172px);font-weight:700;line-height:.84;letter-spacing:-.032em;text-transform:uppercase;margin:27px 0 23px}
 .headline-line{display:block}
 .headline-line em,.hero h1 em{color:var(--signal);font-weight:800}
-.glyph{display:inline-block}
 .hero-lead{max-width:355px;font-size:clamp(16px,1.25vw,19px);color:#DAD0C9;line-height:1.45}
 .hero-actions{margin-top:24px}
 .hero-actions .btn{position:relative;overflow:hidden;isolation:isolate}

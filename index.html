@@ -10,10 +10,10 @@
   <link rel="icon" type="image/svg+xml" href="aktiva/transportmanie-symbol.svg">
   <link rel="preload" as="image" media="(max-width: 700px)" href="aktiva/film/60/film-uvod-prvni.webp" fetchpriority="high">
   <link rel="preload" as="image" media="(width > 700px)" href="aktiva/film/60/film-uvod-siroky.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styl.css?v=b7a2d8b72e0e">
+  <link rel="stylesheet" href="styl.css?v=0dfbde38f262">
   <script defer src="film.js?v=d35440f1ced2"></script>
   <script defer src="aktiva/scrollcraft.js"></script>
-  <script defer src="web.js?v=dd7974736c90"></script>
+  <script defer src="web.js?v=1b3b9b966644"></script>
   <title>Transportmanie | Přeprava pro firmy v Česku a EU</title>
 </head>
 <body id="zacatek" class="cesta-filmem firemni-web">
@@ -37,8 +37,8 @@
         <div class="wrap dispatch-wrap">
           <div class="dispatch-box">
             <form id="route-start" method="dialog" aria-label="Začít poptávku přepravy" hidden>
-              <label class="route-field"><span class="route-stop start-stop" aria-hidden="true"></span><span>Místo nakládky</span><input id="quick-origin" type="text" maxlength="120" placeholder="Město nakládky" autocomplete="off"></label>
-              <label class="route-field"><span class="route-stop end-stop" aria-hidden="true"></span><span>Místo vykládky</span><input id="quick-destination" type="text" maxlength="120" placeholder="Město vykládky" autocomplete="off"></label>
+              <label class="route-field"><span class="route-stop start-stop" aria-hidden="true"></span><span>Místo nakládky</span><input id="quick-origin" type="text" maxlength="120" placeholder="Město nebo PSČ" autocomplete="off"></label>
+              <label class="route-field"><span class="route-stop end-stop" aria-hidden="true"></span><span>Místo vykládky</span><input id="quick-destination" type="text" maxlength="120" placeholder="Město nebo PSČ" autocomplete="off"></label>
               <button type="submit" class="btn primary">Poptat přepravu</button>
             </form>
             <div class="hero-actions"><a class="btn primary route-fallback" href="#poptavka">Poptat přepravu</a><a class="btn hero-rental" href="#poptavka" data-rental-entry>Pronájem vozidla</a></div>
@@ -191,8 +191,8 @@
           <div class="field"><label for="rental-end">Konec pronájmu *</label><input id="rental-end" type="date" required disabled aria-describedby="rental-end-error"><small id="rental-end-error"></small></div>
         </div>
         <div class="fields">
-          <div class="field" data-transport-field><label for="origin">Místo nakládky *</label><input id="origin" type="text" required maxlength="120" placeholder="Město nebo obec" aria-describedby="origin-error"><small id="origin-error"></small></div>
-          <div class="field" data-transport-field><label for="destination">Místo vykládky *</label><input id="destination" type="text" required maxlength="120" placeholder="Město nebo obec" aria-describedby="destination-error"><small id="destination-error"></small></div>
+          <div class="field" data-transport-field><label for="origin">Místo nakládky *</label><input id="origin" type="text" required maxlength="120" placeholder="Město nebo PSČ" aria-describedby="origin-error"><small id="origin-error"></small></div>
+          <div class="field" data-transport-field><label for="destination">Místo vykládky *</label><input id="destination" type="text" required maxlength="120" placeholder="Město nebo PSČ" aria-describedby="destination-error"><small id="destination-error"></small></div>
           <div class="field" data-transport-field><label for="cargo">Typ přepravy *</label><select required id="cargo" aria-describedby="cargo-error"><option value="">Vyberte možnost</option><option>Paletový náklad</option><option>Kusová zásilka</option><option>Expresní přeprava</option><option>Stěhování</option><option>Jiný náklad</option></select><small id="cargo-error"></small></div>
           <div class="field"><label for="email">E-mail *</label><input id="email" type="email" maxlength="160" required placeholder="ukazka@example.com" aria-describedby="email-error"><small id="email-error"></small></div>
           <div class="field"><label for="company">Firma <span>(nepovinné)</span></label><input id="company" type="text" maxlength="160" placeholder="Název společnosti"></div>

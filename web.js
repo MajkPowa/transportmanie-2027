@@ -138,35 +138,7 @@ window.addEventListener('scroll', queueFilm, {passive: true});
 window.addEventListener('resize', queueFilm);
 window.addEventListener('pageshow', updateFilm);
 
-// One accessible heading, with the printed letters individually available for the wave.
-const title = one('#hero-title');
-title.setAttribute('aria-label', Array.from(title.children, line => line.textContent.trim()).join(' '));
-for (const line of title.children) {
-  const characters = Array.from(line.textContent);
-  line.setAttribute('aria-hidden', 'true');
-  line.replaceChildren(...characters.map((character) => {
-    if (character === ' ') return document.createTextNode(' ');
-    const glyph = document.createElement('span');
-    glyph.className = 'glyph';
-    glyph.textContent = character;
-    return glyph;
-  }));
-}
 const openingEase = 'cubic-bezier(.22,1,.36,1)';
-
-function playIntro() {
-  if (reducedMotion.matches) return;
-  const letters = all('.glyph');
-  for (const [index, letter] of letters.entries()) {
-    const distance = Math.min(index, letters.length - 1 - index);
-    letter.animate([
-      {opacity: 0, color: '#FE7F2D'},
-      {opacity: 1, color: getComputedStyle(letter).color}
-    ], {id: 'pismeno', delay: 14 * distance, duration: 245,
-      easing: 'cubic-bezier(.6,-.28,.735,.045)', fill: 'backwards'});
-  }
-}
-playIntro();
 
 const fieldObserver = new IntersectionObserver((entries) => {
   for (const entry of entries) {
